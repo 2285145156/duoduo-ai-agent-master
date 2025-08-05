@@ -1,0 +1,278 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* 自定义字体和基础样式 */
+body {
+  margin: 0;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: #fff;
+}
+
+code {
+  font-family: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* 微信浏览器适配 */
+.wechat-compatible {
+  -webkit-overflow-scrolling: touch;
+  -webkit-tap-highlight-color: transparent;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+/* 防止页面缩放 */
+* {
+  -webkit-touch-callout: none;
+  -webkit-text-size-adjust: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 相机界面优化 */
+video {
+  -webkit-transform: scaleX(-1);
+  transform: scaleX(-1); /* 前置摄像头镜像 */
+}
+
+/* 加载动画 */
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: .5;
+  }
+}
+
+.animate-pulse {
+  animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* 数学公式优化显示 */
+.math-content {
+  font-family: 'Times New Roman', serif;
+  line-height: 1.8;
+}
+
+/* 滚动条优化 */
+::-webkit-scrollbar {
+  width: 3px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 3px;
+}
+
+/* 按钮点击效果 */
+button:active {
+  transform: scale(0.95);
+}
+
+/* 科目选择器滚动优化 */
+.overflow-x-auto::-webkit-scrollbar {
+  display: none;
+}
+
+.overflow-x-auto {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+.scrollbar-hide::-webkit-scrollbar {
+  display: none;
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* 平滑滚动 */
+.overflow-x-auto {
+  scroll-behavior: smooth;
+}
+
+/* 安全区域适配 */
+.safe-area-pb {
+  padding-bottom: env(safe-area-inset-bottom);
+}
+
+/* 移动端底部导航优化 */
+@media (max-width: 640px) {
+  .grid-cols-3 {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  
+  .grid-cols-3 > * {
+    justify-self: center;
+  }
+}
+
+/* 触摸滚动优化 */
+@media (hover: none) and (pointer: coarse) {
+  .overflow-x-auto {
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  .overflow-x-auto::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* 数学公式渲染优化 */
+.katex-display {
+  margin: 1em 0;
+  text-align: center;
+}
+
+.katex {
+  font-size: 1.1em;
+}
+
+.math-error {
+  color: #dc2626;
+  background-color: #fef2f2;
+  padding: 2px 4px;
+  border-radius: 4px;
+  font-family: monospace;
+}
+
+/* KaTeX样式覆盖 */
+.katex .base {
+  color: inherit;
+}
+
+.katex .mord {
+  color: inherit;
+}
+
+/* 拍照按钮增强动画 */
+.capture-inner {
+  transition: transform 0.2s ease-in-out;
+}
+
+/* 按钮点击反馈 */
+button:active {
+  transform: scale(0.95);
+}
+
+/* 禁用状态样式 */
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none !important;
+}
+
+/* 闪光灯按钮特殊效果 */
+.flash-active {
+  box-shadow: 0 0 10px rgba(245, 158, 11, 0.5);
+}
+
+/* 拍照时的闪光效果 */
+@keyframes camera-flash {
+  0% { background-color: transparent; }
+  50% { background-color: rgba(255, 255, 255, 0.8); }
+  100% { background-color: transparent; }
+}
+
+.camera-flash {
+  animation: camera-flash 0.3s ease-in-out;
+}
+
+/* 拍照进度动画 */
+@keyframes dash {
+  0% {
+    stroke-dashoffset: 88;
+  }
+  50% {
+    stroke-dashoffset: 0;
+  }
+  100% {
+    stroke-dashoffset: -88;
+  }
+}
+
+/* 拍照按钮状态指示 */
+.capture-progress {
+  animation: dash 3s ease-in-out infinite;
+}
+
+/* 拍照按钮进度动画 */
+@keyframes capture-progress {
+  0% {
+    stroke-dashoffset: 94;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* 新按钮样式增强 */
+.capture-button-outer {
+  position: relative;
+}
+
+.capture-button-outer::before {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 50%;
+  background: linear-gradient(145deg, #22c55e, #16a34a);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: -1;
+}
+
+.capture-button-outer:hover::before {
+  opacity: 0.2;
+}
+
+/* 拍照闪光效果 */
+@keyframes camera-flash-effect {
+  0% {
+    background: transparent;
+  }
+  50% {
+    background: rgba(255, 255, 255, 0.9);
+  }
+  100% {
+    background: transparent;
+  }
+}
+
+.camera-flash-overlay {
+  animation: camera-flash-effect 0.3s ease-in-out;
+}
+
+/* 按钮按压效果增强 */
+button:active {
+  transform: scale(0.95);
+  transition: transform 0.1s ease;
+}
+
+/* 闪光灯按钮激活状态光晕 */
+.flash-active {
+  position: relative;
+}
+
+.flash-active::after {
+  content: '';
+  position: absolute;
+  inset: -4px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.3), transparent 70%);
+  animation: pulse 2s ease-in-out infinite;
+  z-index: -1;
+} 

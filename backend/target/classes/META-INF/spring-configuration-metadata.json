@@ -1,0 +1,11 @@
+{
+  "groups": [
+    {
+      "name": "app",
+      "type": "com.eduhui.config.ApplicationConfig",
+      "sourceType": "com.eduhui.config.ApplicationConfig"
+    }
+  ],
+  "properties": [],
+  "hints": []
+}
